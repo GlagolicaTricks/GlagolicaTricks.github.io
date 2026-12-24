@@ -1,232 +1,508 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f3efe6">
-  <meta name="description" content="Глаголица — первый славянский алфавит. Исторические памятники и браузерный скрипт для чтения веб-страниц глаголицей.">
-  <title>Глаголица — первый славянский алфавит</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --paper: #f3efe6;
-      --paper-deep: #e9e1d3;
-      --ink: #25251f;
-      --muted: #68675e;
-      --accent: #8b4937;
-      --line: #d6cbbb;
-      --card: rgba(255,255,255,.55);
-      --serif: Georgia, "Times New Roman", serif;
-      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background:
-        radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.7), transparent 55%),
-        var(--paper);
-      color: var(--ink);
-      font-family: var(--sans);
-      line-height: 1.65;
-    }
-    a { color: var(--accent); }
-    .wrap { width: min(1040px, calc(100% - 40px)); margin: 0 auto; }
-    header {
-      padding: 76px 0 64px;
-      text-align: center;
-      border-bottom: 1px solid var(--line);
-    }
-    .eyebrow {
-      color: var(--accent);
-      font-size: .76rem;
-      font-weight: 700;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-    }
-    h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.18; }
-    h1 { margin: 16px 0 10px; font-size: clamp(3.2rem, 9vw, 6.4rem); letter-spacing: -.055em; }
-    .subtitle { margin: 0 auto; max-width: 650px; color: var(--muted); font-family: var(--serif); font-size: clamp(1.1rem, 2.5vw, 1.45rem); }
-    .ornament { margin: 25px auto 0; color: var(--accent); font-size: 1.5rem; letter-spacing: .45em; }
-    main { padding: 54px 0 80px; }
-    section { margin: 0 0 68px; }
-    .intro { max-width: 760px; margin: 0 auto; text-align: center; font-size: 1.08rem; }
-    .intro p { margin: 0 0 16px; }
-    h2 { margin: 0 0 22px; font-size: clamp(2rem, 5vw, 3rem); }
-    .section-heading { text-align: center; margin-bottom: 30px; }
-    .section-heading p { color: var(--muted); margin: -10px auto 0; max-width: 650px; }
-    .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
-    figure {
-      margin: 0;
-      padding: 12px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      box-shadow: 0 12px 35px rgba(50,35,20,.055);
-    }
-    figure img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: contain;
-      background: #e7dfd1;
-    }
-    figcaption { padding: 14px 5px 5px; }
-    figcaption strong { display: block; font-family: var(--serif); font-size: 1.18rem; font-weight: 400; }
-    figcaption span { display: block; color: var(--muted); font-size: .9rem; margin-top: 3px; }
-    .tool-card {
-      max-width: 850px;
-      margin: 0 auto;
-      padding: clamp(22px, 5vw, 42px);
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 4px;
-    }
-    .tool-card h3 { margin: 0 0 10px; font-size: 1.55rem; }
-    .tool-card p { margin: 0 0 14px; }
-    .notice {
-      margin: 20px 0 0;
-      padding: 14px 17px;
-      border-left: 3px solid var(--accent);
-      background: rgba(139,73,55,.07);
-      color: #51463e;
-      font-size: .94rem;
-    }
-    .steps { padding-left: 1.25rem; }
-    .steps li { padding: 4px 0 4px 5px; }
-    .code-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 24px 0 10px; }
-    .code-head h3 { margin: 0; }
-    button {
-      border: 0;
-      border-radius: 3px;
-      padding: 11px 17px;
-      background: var(--accent);
-      color: white;
-      font: 600 .9rem var(--sans);
-      cursor: pointer;
-      transition: background .2s, transform .2s;
-    }
-    button:hover { background: #713a2d; }
-    button:active { transform: translateY(1px); }
-    button:focus-visible, a:focus-visible { outline: 3px solid #bd8b58; outline-offset: 3px; }
-    pre {
-      margin: 0;
-      padding: 18px;
-      overflow-x: auto;
-      border: 1px solid #3c3b35;
-      border-radius: 3px;
-      background: #24251f;
-      color: #eee9dc;
-      font: .78rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      white-space: pre;
-      overflow-wrap: normal;
-      tab-size: 2;
-    }
-    .copy-status { min-height: 1.4em; margin: 8px 0 0 !important; color: var(--muted); font-size: .85rem; }
-    footer { padding: 25px 0 35px; border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: .85rem; }
-    @media (max-width: 680px) {
-      header { padding: 55px 0 45px; }
-      .gallery { grid-template-columns: 1fr; }
-      main { padding-top: 40px; }
-      .code-head { align-items: flex-start; flex-direction: column; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3efe6">
+<meta name="description" content="Глаголица — первый славянский алфавит. История, памятники письменности и браузерный скрипт.">
+<title>Глаголица — первый славянский алфавит</title>
+
+<style>
+:root {
+  --paper: #f3efe6;
+  --ink: #25251f;
+  --muted: #68675e;
+  --accent: #8b4937;
+  --line: #d6cbbb;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.65;
+}
+
+.wrap {
+  width: min(1040px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+header {
+  padding: 76px 0 64px;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.18;
+}
+
+h1 {
+  margin: 16px 0 10px;
+  font-size: clamp(3.2rem, 9vw, 6.4rem);
+  letter-spacing: -.055em;
+}
+
+.subtitle {
+  margin: auto;
+  max-width: 650px;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 1.4rem;
+}
+
+.ornament {
+  margin: 25px auto 0;
+  color: var(--accent);
+  font-size: 1.5rem;
+  letter-spacing: .45em;
+}
+
+main { padding: 54px 0 80px; }
+
+section { margin-bottom: 68px; }
+
+.intro {
+  max-width: 760px;
+  margin: auto;
+  text-align: center;
+  font-size: 1.08rem;
+}
+
+h2 {
+  margin: 0 0 22px;
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  max-width: 650px;
+  margin: -10px auto 0;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+figure {
+  margin: 0;
+  padding: 12px;
+  background: rgba(255,255,255,.55);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 35px rgba(50,35,20,.055);
+}
+
+figure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #e7dfd1;
+}
+
+img.zoomable {
+  cursor: zoom-in;
+}
+
+img.zoomable:hover {
+  filter: brightness(.95);
+}
+
+figcaption {
+  padding: 14px 5px 5px;
+}
+
+figcaption strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.18rem;
+  font-weight: 400;
+}
+
+figcaption span {
+  display: block;
+  color: var(--muted);
+  font-size: .9rem;
+  margin-top: 3px;
+}
+
+.tool-card {
+  max-width: 850px;
+  margin: auto;
+  padding: clamp(22px, 5vw, 42px);
+  background: rgba(255,255,255,.55);
+  border: 1px solid var(--line);
+}
+
+.tool-card h3 {
+  margin: 0 0 10px;
+  font-size: 1.55rem;
+}
+
+.notice {
+  margin: 20px 0 0;
+  padding: 14px 17px;
+  border-left: 3px solid var(--accent);
+  background: rgba(139,73,55,.07);
+  color: #51463e;
+  font-size: .94rem;
+}
+
+.steps { padding-left: 1.25rem; }
+.steps li { padding: 4px 0 4px 5px; }
+
+.code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 24px 0 10px;
+}
+
+.code-head h3 { margin: 0; }
+
+button {
+  border: 0;
+  border-radius: 3px;
+  padding: 11px 17px;
+  background: var(--accent);
+  color: white;
+  font: 600 .9rem var(--sans);
+  cursor: pointer;
+}
+
+button:hover { background: #713a2d; }
+
+button:focus-visible {
+  outline: 3px solid #bd8b58;
+  outline-offset: 3px;
+}
+
+pre {
+  margin: 0;
+  padding: 18px;
+  overflow-x: auto;
+  border: 1px solid #3c3b35;
+  background: #24251f;
+  color: #eee9dc;
+  font: .78rem/1.55 monospace;
+  white-space: pre;
+}
+
+.copy-status {
+  min-height: 1.4em;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+/* Увеличение изображений */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  background: rgba(18,18,16,.94);
+  cursor: zoom-out;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 96vw;
+  max-height: 90vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  cursor: default;
+  box-shadow: 0 12px 50px rgba(0,0,0,.45);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,.15);
+  color: white;
+  font-size: 1.6rem;
+}
+
+.lightbox-close:hover {
+  background: rgba(255,255,255,.3);
+}
+
+body.lightbox-open {
+  overflow: hidden;
+}
+
+footer {
+  padding: 25px 0 35px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+@media (max-width: 680px) {
+  header { padding: 55px 0 45px; }
+  .gallery { grid-template-columns: 1fr; }
+  main { padding-top: 40px; }
+  .code-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+</style>
 </head>
+
 <body>
-  <header>
-    <div class="wrap">
-      <div class="eyebrow">История письменности · славянское наследие</div>
-      <h1>Глаголица</h1>
-      <p class="subtitle">Первый славянский алфавит</p>
-      <div class="ornament" aria-hidden="true">Ⰰ Ⰱ Ⰲ Ⰳ Ⰴ</div>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">История письменности · славянское наследие</div>
+    <h1>Глаголица</h1>
+    <p class="subtitle">Первый славянский алфавит</p>
+    <div class="ornament">Ⰰ Ⰱ Ⰲ Ⰳ Ⰴ</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="intro">
+    <h2>Письменность с историей</h2>
+
+    <p>
+      Глаголица — древнейшая известная славянская азбука,
+      созданная в IX веке Константином (Кириллом) Философом
+      для передачи славянской речи на письме.
+    </p>
+
+    <p>
+      Она стала основой ранней славянской книжной традиции
+      и использовалась для записи богослужебных и других текстов.
+      Позднее широкое распространение получила кириллица,
+      но глаголические рукописи и надписи сохранили для нас
+      уникальные свидетельства ранней славянской письменной культуры.
+    </p>
+  </section>
+
+  <!-- Таблица соответствия букв -->
+
+  <section>
+    <div class="section-heading">
+      <h2>Глаголическая азбука</h2>
+      <p>Соответствие букв глаголицы и кириллицы.</p>
     </div>
-  </header>
 
-  <main class="wrap">
-    <section class="intro" aria-labelledby="about-title">
-      <h2 id="about-title">Письменность с историей</h2>
-      <p>Глаголица — древнейшая известная славянская азбука, созданная в IX веке Константином (Кириллом) Философом для передачи славянской речи на письме.</p>
-      <p>Она стала основой ранней славянской книжной традиции и использовалась для записи богослужебных и других текстов. Позднее широкое распространение получила кириллица, но глаголические рукописи и надписи сохранили для нас уникальные свидетельства ранней славянской письменной культуры.</p>
-    </section>
+    <figure>
+      <img
+        class="zoomable"
+        src="Glagolica.png"
+        alt="Таблица соответствия букв глаголицы и кириллицы"
+        loading="lazy">
+      <figcaption>
+        <strong>Таблица букв</strong>
+        <span>Нажмите на изображение, чтобы рассмотреть его в полном размере.</span>
+      </figcaption>
+    </figure>
+  </section>
 
-    <section aria-labelledby="history-title">
-      <div class="section-heading">
-        <h2 id="history-title">Исторические свидетельства</h2>
-        <p>Рукописи и надписи, в которых глаголица дошла до наших дней.</p>
+  <!-- Исторические изображения -->
+
+  <section>
+    <div class="section-heading">
+      <h2>Исторические свидетельства</h2>
+      <p>Рукописи и надписи, в которых глаголица дошла до наших дней.</p>
+    </div>
+
+    <div class="gallery">
+
+      <figure>
+        <img
+          class="zoomable"
+          src="zograph-gospel.jpg"
+          alt="Страница древнего Зографского евангелия с глаголическим текстом"
+          loading="lazy">
+        <figcaption>
+          <strong>Зографское евангелие</strong>
+          <span>Страница средневековой глаголической рукописи.</span>
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img
+          class="zoomable"
+          src="gorodishche-1103.jpg"
+          alt="Глаголические надписи из церкви Благовещения на Городище"
+          loading="lazy">
+        <figcaption>
+          <strong>Надписи из церкви Благовещения на Городище</strong>
+          <span>Глаголические надписи, датируемые 1103 годом.</span>
+        </figcaption>
+      </figure>
+
+    </div>
+  </section>
+
+  <!-- Браузерный скрипт -->
+
+  <section>
+    <div class="section-heading">
+      <h2>Глаголица в браузере</h2>
+      <p>
+        Скрипт позволяет переключать кириллический текст
+        веб-страницы на глаголическое написание.
+      </p>
+    </div>
+
+    <div class="tool-card">
+
+      <h3>Браузерный скрипт-переключатель</h3>
+
+      <p>
+        После запуска на странице появляется плавающая кнопка.
+        Нажмите её, чтобы преобразовать кириллические буквы
+        в глаголические. Повторное нажатие возвращает исходный текст.
+      </p>
+
+      <p>
+        Скрипт подключает шрифт <strong>Shafarik</strong>
+        из Google Fonts и применяет его к преобразованному тексту.
+      </p>
+
+      <div class="notice">
+        <strong>Обратите внимание:</strong>
+        Shafarik — декоративный шрифт. Он подходит для знакомства
+        с визуальным обликом глаголицы, но большие объёмы текста
+        в нём может быть затруднительно читать.
+        Кроме того, преобразование букв не является исторически
+        точной транслитерацией древних текстов.
       </div>
-      <div class="gallery">
-        <figure>
-          <img src="zograph-gospel.jpg" alt="Страница древнего Зографского евангелия с глаголическим текстом" loading="lazy">
-          <figcaption>
-            <strong>Зографское евангелие</strong>
-            <span>Страница средневековой глаголической рукописи.</span>
-          </figcaption>
-        </figure>
-        <figure>
-          <img src="gorodishche-1103.jpg" alt="Глаголические надписи из церкви Благовещения на Городище, 1103 год" loading="lazy">
-          <figcaption>
-            <strong>Надписи из церкви Благовещения на Городище</strong>
-            <span>Глаголические надписи, датируемые 1103 годом.</span>
-          </figcaption>
-        </figure>
+
+      <h3 style="margin-top:28px">Как установить</h3>
+
+      <ol class="steps">
+        <li>Добавьте новую закладку в браузере.</li>
+        <li>В поле «Название» укажите, например, <strong>Глаголица</strong>.</li>
+        <li>Скопируйте код ниже и вставьте его целиком в поле URL или адреса закладки.</li>
+        <li>Откройте нужную веб-страницу и нажмите эту закладку.</li>
+        <li>Используйте появившуюся кнопку в правом нижнем углу страницы для переключения письменности.</li>
+      </ol>
+
+      <div class="code-head">
+        <h3>Код скрипта</h3>
+        <button type="button" id="copy-button">Копировать скрипт</button>
       </div>
-    </section>
 
-    <section aria-labelledby="script-title">
-      <div class="section-heading">
-        <h2 id="script-title">Глаголица в браузере</h2>
-        <p>Небольшой скрипт, который позволяет переключать кириллический текст веб-страницы на глаголическое написание.</p>
-      </div>
-      <div class="tool-card">
-        <h3>Браузерный скрипт-переключатель</h3>
-        <p>После запуска на странице появляется плавающая кнопка. Нажмите её, чтобы преобразовать кириллические буквы в глаголические; повторное нажатие возвращает исходный текст.</p>
-        <p>Скрипт подключает шрифт <strong>Shafarik</strong> из Google Fonts и применяет его к преобразованному тексту.</p>
-        <div class="notice">
-          <strong>Обратите внимание:</strong> Shafarik — декоративный шрифт. Он подходит для знакомства с визуальным обликом глаголицы, но большие объёмы текста в нём может быть затруднительно читать. Кроме того, преобразование букв не является исторически точной транслитерацией древних текстов.
-        </div>
+      <pre><code id="bookmarklet">javascript:(()=>{window.__glagolicaToggleCleanup?.();if(!document.getElementById('shafarik-font')){const link=document.createElement('link');link.id='shafarik-font';link.rel='stylesheet';link.href='https://fonts.googleapis.com/css2?family=Shafarik&display=swap';document.head.appendChild(link)}const style=document.createElement('style');style.id='glagolica-shafarik-style';style.textContent='#glagolica-toggle,.glagolica-shafarik{font-family:"Shafarik",sans-serif!important}';document.head.appendChild(style);const upper={'А':'Ⰰ','Б':'Ⰱ','В':'Ⰲ','Г':'Ⰳ','Д':'Ⰴ','Е':'Ⰵ','Ё':'Ⱖ','Ж':'Ⰶ','З':'Ⰸ','И':'Ⰻ','Й':'Ⰻ','К':'Ⰽ','Л':'Ⰾ','М':'Ⰿ','Н':'Ⱀ','О':'Ⱁ','П':'Ⱂ','Р':'Ⱃ','С':'Ⱄ','Т':'Ⱅ','У':'Ⱆ','Ф':'Ⱇ','Х':'Ⱈ','Ц':'Ⱌ','Ч':'Ⱍ','Ш':'Ⱎ','Щ':'Ⱋ','Ъ':'Ⱏ','Ы':'ⰟⰊ','Ь':'Ⱐ','Э':'Ⰵ','Ю':'Ⱓ','Я':'Ⱑ'};const lower={};for(const [c,g] of Object.entries(upper))lower[c.toLowerCase()]=g;const map={...upper,...lower};const original=new Map();const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;while(node=walker.nextNode()){if(node.parentElement?.closest('script,style,noscript,textarea,input,code,pre,svg,button'))continue;if(/[А-Яа-яЁё]/.test(node.nodeValue))original.set(node,node.nodeValue)}let active=false;const convert=t=>t.replace(/[А-Яа-яЁё]/g,c=>map[c]??c);const button=document.createElement('button');button.id='glagolica-toggle';button.textContent='ⰃⰎⰀⰃⰑⰎⰋⰜⰀ';Object.assign(button.style,{position:'fixed',right:'24px',bottom:'24px',zIndex:'2147483647',padding:'12px 18px',border:'1px solid #888',borderRadius:'12px',background:'#222',color:'#fff',fontSize:'16px',fontWeight:'bold',cursor:'pointer',boxShadow:'0 3px 12px #0005'});button.onclick=()=>{active=!active;for(const [n,t] of original){if(n.isConnected){n.nodeValue=active?convert(t):t;if(active)n.parentElement?.classList.add('glagolica-shafarik');else n.parentElement?.classList.remove('glagolica-shafarik')}}button.textContent=active?'КИРИЛЛИЦА':'ⰃⰎⰀⰃⰑⰎⰋⰜⰀ'};document.body.appendChild(button);window.__glagolicaToggleCleanup=()=>{button.remove();style.remove();for(const [n,t] of original)if(n.isConnected){n.nodeValue=t;n.parentElement?.classList.remove('glagolica-shafarik')}};console.log('Глаголический переключатель установлен. Узлов:',original.size)})();</code></pre>
 
-        <h3 style="margin-top:28px">Как установить</h3>
-        <ol class="steps">
-          <li>Добавьте новую закладку в браузере.</li>
-          <li>В поле «Название» укажите, например, <strong>Глаголица</strong>.</li>
-          <li>Скопируйте код ниже и вставьте его целиком в поле URL или адреса закладки.</li>
-          <li>Откройте нужную веб-страницу и нажмите эту закладку.</li>
-          <li>Используйте появившуюся кнопку в правом нижнем углу страницы для переключения письменности.</li>
-        </ol>
+      <p class="copy-status" id="copy-status" aria-live="polite"></p>
 
-        <div class="code-head">
-          <h3>Код скрипта</h3>
-          <button type="button" id="copy-button">Копировать скрипт</button>
-        </div>
-        <pre><code id="bookmarklet">javascript:(()=>{window.__glagolicaToggleCleanup?.();if(!document.getElementById('shafarik-font')){const link=document.createElement('link');link.id='shafarik-font';link.rel='stylesheet';link.href='https://fonts.googleapis.com/css2?family=Shafarik&display=swap';document.head.appendChild(link)}const style=document.createElement('style');style.id='glagolica-shafarik-style';style.textContent='#glagolica-toggle,.glagolica-shafarik{font-family:"Shafarik",sans-serif!important}';document.head.appendChild(style);const upper={'А':'Ⰰ','Б':'Ⰱ','В':'Ⰲ','Г':'Ⰳ','Д':'Ⰴ','Е':'Ⰵ','Ё':'Ⱖ','Ж':'Ⰶ','З':'Ⰸ','И':'Ⰻ','Й':'Ⰻ','К':'Ⰽ','Л':'Ⰾ','М':'Ⰿ','Н':'Ⱀ','О':'Ⱁ','П':'Ⱂ','Р':'Ⱃ','С':'Ⱄ','Т':'Ⱅ','У':'Ⱆ','Ф':'Ⱇ','Х':'Ⱈ','Ц':'Ⱌ','Ч':'Ⱍ','Ш':'Ⱎ','Щ':'Ⱋ','Ъ':'Ⱏ','Ы':'ⰟⰊ','Ь':'Ⱐ','Э':'Ⰵ','Ю':'Ⱓ','Я':'Ⱑ'};const lower={};for(const [c,g] of Object.entries(upper))lower[c.toLowerCase()]=g;const map={...upper,...lower};const original=new Map();const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;while(node=walker.nextNode()){if(node.parentElement?.closest('script,style,noscript,textarea,input,code,pre,svg,button'))continue;if(/[А-Яа-яЁё]/.test(node.nodeValue))original.set(node,node.nodeValue)}let active=false;const convert=t=>t.replace(/[А-Яа-яЁё]/g,c=>map[c]??c);const button=document.createElement('button');button.id='glagolica-toggle';button.textContent='ⰃⰎⰀⰃⰑⰎⰋⰜⰀ';Object.assign(button.style,{position:'fixed',right:'24px',bottom:'24px',zIndex:'2147483647',padding:'12px 18px',border:'1px solid #888',borderRadius:'12px',background:'#222',color:'#fff',fontSize:'16px',fontWeight:'bold',cursor:'pointer',boxShadow:'0 3px 12px #0005'});button.onclick=()=>{active=!active;for(const [n,t] of original){if(n.isConnected){n.nodeValue=active?convert(t):t;if(active)n.parentElement?.classList.add('glagolica-shafarik');else n.parentElement?.classList.remove('glagolica-shafarik')}}button.textContent=active?'КИРИЛЛИЦА':'ⰃⰎⰀⰃⰑⰎⰋⰜⰀ'};document.body.appendChild(button);window.__glagolicaToggleCleanup=()=>{button.remove();style.remove();for(const [n,t] of original)if(n.isConnected){n.nodeValue=t;n.parentElement?.classList.remove('glagolica-shafarik')}};console.log('Глаголический переключатель установлен. Узлов:',original.size)})();</code></pre>
-        <p class="copy-status" id="copy-status" aria-live="polite"></p>
-      </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
-  <footer>
-    <div class="wrap">Глаголица · История славянской письменности</div>
-  </footer>
+</main>
 
-  <script>
-    const copyButton = document.getElementById('copy-button');
-    const code = document.getElementById('bookmarklet');
-    const status = document.getElementById('copy-status');
+<!-- Окно увеличенного изображения -->
 
-    copyButton.addEventListener('click', async () => {
-      const text = code.textContent.trim();
-      try {
-        await navigator.clipboard.writeText(text);
-        status.textContent = 'Скрипт скопирован.';
-      } catch {
-        const range = document.createRange();
-        range.selectNodeContents(code);
-        const selection = window.getSelection();
-        selection.removeAllRanges();
-        selection.addRange(range);
-        status.textContent = 'Автоматическое копирование недоступно. Выделите код и скопируйте его вручную.';
-      }
-    });
-  </script>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Увеличенное изображение">
+  <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Закрыть">×</button>
+  <img id="lightbox-image" alt="">
+</div>
+
+<footer>
+  <div class="wrap">Глаголица · История славянской письменности</div>
+</footer>
+
+<script>
+// Увеличение изображений
+
+const lightbox = document.getElementById('lightbox');
+const lightboxImage = document.getElementById('lightbox-image');
+const lightboxClose = document.getElementById('lightbox-close');
+
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  document.body.classList.remove('lightbox-open');
+  lightboxImage.removeAttribute('src');
+}
+
+document.querySelectorAll('img.zoomable').forEach(img => {
+  img.addEventListener('click', () => {
+    lightboxImage.src = img.src;
+    lightboxImage.alt = img.alt;
+    lightbox.classList.add('open');
+    document.body.classList.add('lightbox-open');
+  });
+});
+
+lightboxClose.addEventListener('click', closeLightbox);
+
+lightbox.addEventListener('click', event => {
+  if (event.target === lightbox) closeLightbox();
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && lightbox.classList.contains('open')) {
+    closeLightbox();
+  }
+});
+
+// Копирование скрипта
+
+const copyButton = document.getElementById('copy-button');
+const code = document.getElementById('bookmarklet');
+const status = document.getElementById('copy-status');
+
+copyButton.addEventListener('click', async () => {
+  const text = code.textContent.trim();
+
+  try {
+    await navigator.clipboard.writeText(text);
+    status.textContent = 'Скрипт скопирован.';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(code);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    status.textContent = 'Автоматическое копирование недоступно. Выделите код и скопируйте его вручную.';
+  }
+});
+</script>
+
 </body>
 </html>
